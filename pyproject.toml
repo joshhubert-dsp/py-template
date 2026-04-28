@@ -1,0 +1,24 @@
+[project]
+name = "py-template"
+version = "1.0.0"
+description = "Reasonably minimal and modern template for python projects on unix"
+readme = "README.md"
+authors = [
+    { name = "joshhubert-dsp", email = "102703352+joshhubert-dsp@users.noreply.github.com" },
+]
+license = "MIT"
+requires-python = ">=3.12,<3.14"
+dependencies = ["pytest>=8.4.2", "pytest-cookies>=0.7.0", "hypothesis>=6.142.3"]
+
+[build-system]
+requires = ["setuptools", "wheel"]
+build-backend = "setuptools.build_meta"
+
+
+[tool.pyright]
+typeCheckingMode = "standard"
+venvPath = "."
+venv = ".venv"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

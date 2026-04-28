@@ -1,0 +1,103 @@
+[project]
+name = "{{cookiecutter.project_name}}"
+dynamic = ["version"]
+description = "{{cookiecutter.project_description}}"
+readme = "README.md"
+authors = [
+    { name = "joshhubert-dsp", email = "102703352+joshhubert-dsp@users.noreply.github.com" },
+]
+license-files = ["LICENSE"]
+requires-python = ">=3.11, <3.14"
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Natural Language :: English",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+]
+
+dependencies = [
+    "colorama>=0.4.6",
+    "loguru>=0.7.3",
+    "python-dotenv>=1.1.1",
+    "typer>=0.24.1",
+]
+
+[dependency-groups]
+test = [
+    "pytest>=9.0.2",
+    "pytest-cov>=7.1.0",
+    "pytest-env>=1.6.0",
+]
+dev = [
+    { include-group = "test" },
+    "devtools>=0.12.2",
+    "hypothesis>=6.142.3",
+    "ipdb>=0.13.13",
+    "ipython>=9.10.0",
+]
+docs = [
+    "mkdocs-gen-files>=0.6.1",
+    "mkdocs-literate-nav>=0.6.3",
+    "mkdocs-material>=9.7.6",
+    "mkdocs-typer2>=0.2.0",
+    "mkdocstrings-python>=2.0.3",
+]
+
+[project.scripts]
+{{cookiecutter.project_name}} = "{{cookiecutter.module_name}}.cli:app"
+
+[project.urls]
+Repository = "https://github.com/joshhubert-dsp/{{cookiecutter.project_name}}"
+Issues = "https://github.com/joshhubert-dsp/{{cookiecutter.project_name}}/issues" 
+Documentation = "https://joshhubert-dsp.github.io/{{cookiecutter.project_name}}"
+
+[build-system]
+requires = ["setuptools>=80", "setuptools-scm>=8"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools_scm]
+version_scheme = "guess-next-dev"
+local_scheme = "no-local-version"
+
+
+[tool.setuptools.package-data]
+{{cookiecutter.module_name}} = [
+]
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+target-version = "py311"
+
+[tool.ruff.lint]
+select = [
+    "E",  # pycodestyle errors
+    "W",  # pycodestyle warnings
+    "F",  # Pyflakes
+    "I",  # isort
+    "B",  # flake8-bugbear
+    "UP", # pyupgrade
+]
+fixable = ["ALL"]
+ignore = [
+    "E501",
+    "B008",
+]
+
+[tool.pyright]
+typeCheckingMode = "standard"
+reportAny = false
+reportUnknownVariableType = false
+reportMissingImports = false
+pythonVersion = "3.11"
+

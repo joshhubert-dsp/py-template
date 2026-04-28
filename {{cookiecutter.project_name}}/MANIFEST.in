@@ -1,0 +1,6 @@
+exclude uv.lock
+exclude mkdocs.yml
+exclude justfile
+exclude noxfile.py
+prune .github
+prune docs

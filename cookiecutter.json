@@ -1,0 +1,5 @@
+{
+  "project_name": "project-name-here",
+  "module_name": "{{cookiecutter.project_name.replace('-', '_')}}",
+  "project_description": "<my awesome project description>"
+}
